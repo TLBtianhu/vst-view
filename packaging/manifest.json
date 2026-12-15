@@ -1,0 +1,27 @@
+{
+  "manifest_version": "0.3",
+  "name": "vst-view",
+  "display_name": "VST View · 插件看图",
+  "version": "1.0.0",
+  "description": "直接查看 VST3 原生界面，支持 REAPER 当前工程、已保存的 RPP 和自动化时间点。仅支持 Apple Silicon Mac，macOS 14.4 起。",
+  "long_description": "在本机的独立宿主中打开你信任的 VST3，用 PNG 查看控制面板和 EQ 总曲线。可读取已打开的 REAPER 或已保存的 RPP。不会播放音频或修改工程，不提供实时频谱和实际增益衰减。使用前请在本机安装并授权相应的原生 arm64 插件。图片和轨道名称会交给发起请求的 MCP 客户端。",
+  "author": {"name": "TLBtianhu", "url": "https://github.com/TLBtianhu"},
+  "homepage": "https://github.com/TLBtianhu/vst-view",
+  "repository": {"type": "git", "url": "https://github.com/TLBtianhu/vst-view.git"},
+  "license": "MIT",
+  "icon": "icon.png",
+  "server": {
+    "type": "binary",
+    "entry_point": "server/vst-view",
+    "mcp_config": {
+      "command": "${__dirname}/server/vst-view",
+      "args": ["serve"]
+    }
+  },
+  "tools": [
+    {"name": "vst_list_plugins", "description": "按名称列出本机 VST3。"},
+    {"name": "vst_list_fx", "description": "查看 REAPER 工程中轨道和总输出的 VST3 插槽。"},
+    {"name": "vst_render", "description": "返回插件原生编辑器的 PNG 和元数据，可读取指定时刻的自动化。"}
+  ],
+  "compatibility": {"platforms": ["darwin"]}
+}
